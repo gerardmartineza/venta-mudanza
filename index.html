@@ -192,7 +192,7 @@ dialog img{max-width:96vw;max-height:88vh;display:block;border-radius:4px}
 .ask .yes{background:var(--sold);color:#fff;border-color:var(--sold)}
 .msg{font-size:15px}
 body.editing main{padding-bottom:110px}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding:20px}.hero .pic{order:-1}.toggle{margin-left:0}}
+@media(max-width:760px){.mosaic button:not(:first-child) .ptag{font-size:15px;padding:5px 8px 3px 18px;right:5px;bottom:5px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}.mosaic button:not(:first-child) .ptag::before{left:7px;width:5px;height:5px;margin-top:-2.5px}.hero{grid-template-columns:minmax(0,1fr);padding:20px}.hero .pic{order:-1}.toggle{margin-left:0}}
 @media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
 </style>
 </head>
@@ -358,6 +358,7 @@ body.editing main{padding-bottom:110px}
    "img": [
     "img/image25.jpg"
    ],
+   "cover": "img/image101.jpg",
    "priceNote": "",
    "cond": "Muy buen estado"
   },
@@ -471,8 +472,8 @@ body.editing main{padding-bottom:110px}
     ]
    ],
    "img": [
-    "img/image60.jpg",
-    "img/image61.jpg"
+    "img/image99.jpg",
+    "img/image100.jpg"
    ],
    "cond": "Buen estado",
    "top": true
@@ -550,7 +551,7 @@ function stats() {
   const av = vis.filter(i => i.estado === 'disponible');
   $('stats').innerHTML = `<div><b>${av.length}</b><span>disponibles</span></div>` +
     (av.length ? `<div><b>$${Math.min(...av.map(i => +i.price || 0))}</b><span>desde</span></div>` : '') +
-    `<div><b>${vis.length - av.length}</b><span>vendidos o reservados</span></div>`;
+    (vis.length > av.length ? `<div><b>${vis.length - av.length}</b><span>vendidos o reservados</span></div>` : '');
   const d = (DATA.updated || '').split('-').map(Number);
   $('upd').textContent = 'Precios en dólares.' + (d.length === 3 ? ` Catálogo actualizado el ${d[2]} de ${MESES[d[1]-1]} de ${d[0]}.` : '');
 }
@@ -611,7 +612,7 @@ function openDetail(id) {
 function mosaic() {
   const ok = ITEMS.filter(i => i.estado === 'disponible' && safeSrc(i.img[0] || ''));
   const xs = ok.filter(i => i.top).concat(ok.filter(i => !i.top).sort((a, b) => (+b.price || 0) - (+a.price || 0))).slice(0, 5);
-  $('mosaic').innerHTML = xs.map(i => `<button type="button" data-open="${esc(i.id)}" aria-label="${esc(i.name)}"><img src="${esc(safeSrc(i.img[0]))}" alt="${esc(i.name)}"><span class="ptag">$${esc(i.price)}</span></button>`).join('');
+  $('mosaic').innerHTML = xs.map(i => `<button type="button" data-open="${esc(i.id)}" aria-label="${esc(i.name)}"><img src="${esc(safeSrc(i.cover || i.img[0]))}" alt="${esc(i.name)}"><span class="ptag">$${esc(i.price)}</span></button>`).join('');
 }
 function card(i) {
   const msg = i.estado === 'reservado'
