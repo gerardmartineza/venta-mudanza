@@ -117,7 +117,8 @@ header .hero p,header .stats span{color:var(--ink)}
 .lsum{flex-basis:100%;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 12px;border-radius:8px;background:var(--band);font-size:14px}
 .lsum a{padding:8px 12px;font-size:14px}
 .btn[data-list][aria-pressed=true]{border-color:var(--wa);color:var(--wa)}
-body.editing .fab{display:none}
+body.editing .fab,body.cart .fab{display:none}
+body.cart .listbar{right:16px;margin:0 auto}
 footer{padding-bottom:90px!important}
 @media(min-width:760px){.grid.tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}}
 @media(max-width:760px){#dt{border-radius:0;height:100dvh}}
@@ -648,6 +649,7 @@ function toggleList(id) {
 function drawList() {
   const xs = listItems(), bar = $('listBar');
   bar.hidden = !xs.length || editing;
+  document.body.classList.toggle('cart', !bar.hidden);
   bar.innerHTML = xs.length ? `<span><b>Mi carrito (${xs.length})</b><br>$${listTot(xs)} · <button type="button" data-clr>Vaciar</button></span><a href="${esc(wa(listMsg(xs)))}" target="_blank" rel="noopener">${ICON}Enviar carrito</a>` : '';
   const ls = dt.querySelector('.lsum'); if (ls) ls.outerHTML = lsum();
 }
