@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venta por mudanza</title>
+<meta name="description" content="Venta por mudanza en Clayton, Panamá: fotos, medidas y precios. Escríbeme por WhatsApp.">
+<meta property="og:title" content="Venta por mudanza">
+<meta property="og:description" content="Cosas en muy buen estado, con fotos y precios. Recogida en PH Clayton Park II.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gerardmartineza.github.io/venta-mudanza/thumb.jpg">
+<meta property="og:url" content="https://gerardmartineza.github.io/venta-mudanza/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Kalam:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#1a1612);--ink:light-dark(#2b2118,#f2e9db);--soft:light-dark(#6b5d4d,#bfae98);--plane:light-dark(#d9bb8f,#3b2f23);--line:light-dark(#e6dac5,#3d332a);--card:light-dark(#fffdf8,#221d18);--acc:#f6c945;--wa:#1f9d55;--sold:#c0412b;--hand:Kalam,Archivo,cursive;--band:light-dark(#f2e8d7,#241e18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--plane)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center;padding:32px 20px}
+.hero h1{font-size:clamp(34px,5.5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800}
+.hero p{margin:0 0 10px;color:var(--soft);max-width:52ch}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;aspect-ratio:2/1}
+.mosaic button{padding:0;border:0;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--line);position:relative}
+.mosaic button:first-child{grid-column:span 2;grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.mosaic button:hover img{transform:scale(1.04)}
+.ptag{position:absolute;right:10px;bottom:10px;background:#fffdf6;color:#2b2118;font:700 23px/1 var(--hand);padding:7px 12px 4px 24px;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);transform:rotate(-5deg);transform-origin:left center}
+.ptag::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#c9b18c}
+.ptag small{font:12px Archivo,sans-serif;color:#6b5d4d}
+.mosaic .ptag{font-size:21px}
+.mvcat{font-style:normal;margin-left:12px;display:inline-flex;gap:6px;vertical-align:middle}
+.mvcat button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:16px;cursor:pointer}
+.mvcat button:disabled{opacity:.35;cursor:default}
+.mvit{display:flex;gap:8px;flex-wrap:wrap}
+.mvit button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.mvit button:disabled{opacity:.35;cursor:default}
+.sec svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-6px;margin-right:10px}
+.cat{position:relative;isolation:isolate}
+.cat>.wm{position:absolute;right:0;top:0;width:120px;height:120px;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.09;z-index:-1;pointer-events:none;transform:rotate(-8deg)}
+@media(max-width:600px){.cat>.wm{width:84px;height:84px}}
+.cat{padding:8px 0 30px}
+.cat+.cat{border-top:2px dashed var(--line)}
+.cat:nth-child(even){background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);border-top-color:transparent}
+.tile.v .ptag{text-decoration:line-through;color:#8a7c6b}
+header .hero p,header .stats span{color:var(--ink)}
+.how{background:var(--ink);color:var(--bg);padding:26px 0}
+.how h2{margin:0 0 14px;font-size:22px;font-weight:800}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.how li{display:flex;gap:14px;align-items:flex-start}
+.how svg{flex:none;width:44px;height:44px;padding:10px;border-radius:50%;background:var(--acc);fill:none;stroke:#2b2118;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.how b{display:block;font-size:17px}
+.how span{opacity:.8;font-size:15px}
+.sec span{display:inline-block;background:var(--acc);color:#2b2118;padding:2px 14px;transform:rotate(-1.5deg);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.sec small{font-size:16px;font-weight:500;color:var(--soft);margin-left:10px}
+.grid.tiles.sold{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sold .tile .tb{padding:6px 8px 8px}.sold .tile .tn{font-size:13px}
+.sold .ptag{font-size:17px;right:6px;bottom:6px}
+.grid.tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);color:var(--ink);font:inherit;text-align:start;cursor:pointer;width:100%}
+.tile .ph{position:relative;background:var(--plane);aspect-ratio:1/1}
+.tile .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile .tb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tile .meta{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--soft)}
+.tile .meta s{color:var(--soft)}
+.cond{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;padding:0 8px;border-radius:999px;background:var(--band);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.dots{position:absolute;left:10px;bottom:14px;display:flex;gap:4px;align-items:center}
+.dots i{width:6px;height:6px;border-radius:3px;background:#fff;box-shadow:0 0 3px rgba(0,0,0,.7);opacity:.8}
+.dots i:first-child{width:14px;opacity:1}
+.sold .dots,.sold .meta{display:none}
+.gthumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 18px 0}
+.gthumbs button{flex:none;width:64px;height:48px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--plane)}
+.gthumbs button[aria-current=true]{border-color:var(--ink)}
+.gthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.cta{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;flex-wrap:wrap;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.cta .btn svg{width:20px;height:20px}
+.cta .ghost svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tile .tn{min-height:2.6em;font-weight:600;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .tp{font-weight:800;font-size:20px;line-height:1.1}
+.tile .tp small{font-size:13px;font-weight:500;color:var(--soft)}
+.tile .n{font-size:13px;color:var(--soft)}
+.tile.v img{filter:grayscale(1);opacity:.6}.tile.v .tp{text-decoration:line-through;color:var(--soft)}
+.tile:hover{border-color:var(--ink)}
+.tile .tstrip{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.tile .tstrip::-webkit-scrollbar{display:none}
+.tile .tstrip img{position:static;flex:0 0 100%;scroll-snap-align:start}
+.tile .nav{width:36px;height:36px;font-size:20px;opacity:0;transition:opacity .15s;z-index:1}
+.tile:hover .nav,.tile .nav:focus-visible{opacity:1}
+.tile .nav.p{left:6px}.tile .nav.n{right:6px}
+.dots i.on{width:14px;opacity:1}.dots.live i:first-child:not(.on){width:6px;opacity:.8}
+@media(hover:none){.tile .nav{display:none}}
+#dt{width:min(760px,100vw);max-width:100vw;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:10px;overflow:auto}
+#dt .card{border:0;border-radius:0}
+#dt .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#161616;font-size:24px;cursor:pointer}
+#dt .strip img{aspect-ratio:4/3}
+.fab{position:fixed;right:16px;bottom:16px;z-index:15;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fab svg{width:32px;height:32px;fill:currentColor}
+body.editing .fab{display:none}
+footer{padding-bottom:90px!important}
+@media(min-width:760px){.grid.tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}}
+@media(max-width:760px){#dt{border-radius:0;height:100dvh}}
+.tag{display:inline-block;background:color-mix(in srgb,var(--acc) 88%,transparent);color:#2b2118;font-weight:700;padding:3px 14px;margin-bottom:16px;transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:6px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 22px}
+.stats b{display:block;font-size:30px;line-height:1}
+.stats span{color:var(--soft);font-size:14px}
+html{scroll-padding-top:80px}
+nav{position:sticky;top:0;z-index:5;background:var(--acc);color:#2b2118;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+nav .edbtn{background:#fffdf6}
+.bar{display:flex;gap:8px;align-items:center;padding:10px 20px;overflow-x:auto;scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(43,33,24,.35);background:transparent;color:#2b2118;font:inherit;font-weight:600;cursor:pointer}
+.chip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip small{font-size:13px;font-weight:500;opacity:.7}
+.chip[aria-current=true]{background:#2b2118;color:#f6c945;border-color:#2b2118}
+.chip:hover{border-color:#2b2118}
+.pick{padding:28px 0 8px}
+.pick h2{margin:0 0 14px;font-size:24px;font-weight:800}
+.pickgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pk{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.pk svg{width:52px;height:52px;padding:11px;margin-bottom:6px;border-radius:50%;background:var(--acc);fill:none;stroke:#2b2118;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pk b{font-size:18px;line-height:1.2}
+.pk span{font-size:14px;color:var(--soft)}
+.pk:hover{border-color:var(--ink);transform:translateY(-1px)}
+.soldtg{margin-left:12px;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Archivo,sans-serif;cursor:pointer;vertical-align:middle}
+.toggle{flex:none;margin-left:auto;display:flex;gap:8px;align-items:center;min-height:44px;color:var(--soft);font-size:15px;cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{padding:28px 0 48px}
+.sec{font-size:26px;margin:28px 0 14px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.gal{position:relative;background:var(--plane)}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:contain;scroll-snap-align:start;cursor:zoom-in;display:block}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#161616;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.nav.p{left:8px}.nav.n{right:8px}
+.count{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:2px 8px;border-radius:999px}
+.st{position:absolute;left:10px;top:10px;font-weight:700;font-size:14px;padding:3px 10px;border-radius:3px}
+.st.r{background:var(--acc);color:#161616}.st.v{background:var(--sold);color:#fff}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{margin:0;font-size:20px;line-height:1.2}
+.price{font-size:28px;font-weight:800;line-height:1}
+.price small{font-size:15px;font-weight:500;color:var(--soft)}
+.was{font-size:14px;color:var(--soft)}
+.desc{margin:0;color:var(--soft)}
+ul.dims{margin:0;padding:0;list-style:none;font-size:14px}
+ul.dims li{padding:4px 0;border-top:1px solid var(--line)}
+ul.dims b{font-weight:600}
+.body .btn{margin-top:auto;align-self:flex-start}
+.card.v .strip img{filter:grayscale(1);opacity:.6}
+.card.v .price{text-decoration:line-through;color:var(--soft)}
+footer{background:var(--ink);color:var(--bg);padding:36px 0}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer p{margin:0}
+footer .btn{background:var(--acc);color:#161616}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-width:96vw;max-height:88vh;display:block;border-radius:4px}
+#lb button{position:fixed;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#161616;font:26px/1 Archivo,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.empty{color:var(--soft)}
+
+.edbtn{flex:none;min-height:44px;padding:8px 16px;border-radius:6px;border:2px solid var(--ink);background:var(--acc);color:#161616;font:inherit;font-weight:700;cursor:pointer}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:var(--bg);padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.savebar button{min-height:44px;padding:8px 18px;border-radius:6px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.savebar .ok{background:var(--acc);color:#161616}.savebar .no{background:transparent;color:var(--bg);border:2px solid var(--bg)}
+.ed{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px}
+.ed label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
+.ed input,.ed textarea,.ed select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.ed textarea{min-height:84px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;padding-top:8px}
+.thumbs figure{margin:0;position:relative;width:84px}
+.thumbs img{width:84px;height:64px;object-fit:cover;border-radius:4px;display:block}
+.thumbs button{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:0;background:var(--sold);color:#fff;cursor:pointer;font-size:16px}
+.thumbs .mv{left:-8px;right:auto;background:var(--ink);color:var(--bg)}
+.addph{min-height:44px;flex-direction:row!important;align-items:center;align-self:flex-start;padding:8px 14px;border:1px dashed var(--soft);border-radius:6px;cursor:pointer;color:var(--ink)!important}
+.addph input{display:none}
+.del{min-height:44px;border:0;background:transparent;color:var(--sold);font:inherit;font-weight:700;cursor:pointer;align-self:flex-start;padding:8px 0}
+.newbtn{min-height:120px;border:2px dashed var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:18px;cursor:pointer}
+.ask{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+.ask button{min-height:44px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.ask .yes{background:var(--sold);color:#fff;border-color:var(--sold)}
+.msg{font-size:15px}
+body.editing main{padding-bottom:110px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding:20px}.hero .pic{order:-1}.toggle{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div>
+      <span class="tag">Recogida en PH Clayton Park II</span>
+      <h1>Venta por mudanza</h1>
+      <p>Muebles y cosas de casa en buen estado, con fotos, medidas y precio. Si algo te interesa, escríbeme por WhatsApp y te lo reservo.</p>
+      <div class="stats" id="stats"></div>
+      <a class="btn" id="waMain" href="https://wa.me/50765803119" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        WhatsApp +507 6580-3119
+      </a>
+    </div>
+    <div class="pic mosaic" id="mosaic"></div>
+  </div>
+</header>
+<section class="how" aria-labelledby="howT"><div class="wrap">
+  <h2 id="howT">Cómo funciona</h2>
+  <ol>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><div><b>Escríbeme por WhatsApp</b><span>Dime qué te interesa y te respondo enseguida.</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div><b>Te lo reservo</b><span>Lo marco como reservado para que nadie más lo pida.</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><div><b>Lo recoges</b><span>En PH Clayton Park II, el día que nos venga bien.</span></div></li>
+  </ol>
+</div></section>
+<nav aria-label="Categorías">
+  <div class="bar" id="bar"></div>
+</nav>
+<main class="wrap" id="list"></main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b>Gerard Martínez</b> · Recogida en PH Clayton Park II</p>
+      <p id="upd" style="opacity:.75;font-size:14px">Precios en dólares.</p>
+    </div>
+    <a class="btn" href="https://wa.me/50765803119" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </div>
+</footer>
+<dialog id="dt" aria-label="Detalle del artículo"><button type="button" class="x" id="dtClose" aria-label="Cerrar">×</button><div id="dtBody"></div></dialog>
+<a class="fab" id="fab" href="https://wa.me/50765803119" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"></a>
+<dialog id="lb"><button type="button" id="lbClose" aria-label="Cerrar">×</button><img id="lbImg" alt=""></dialog>
+
+<script type="application/json" id="data">
+{
+ "updated": "2026-12-18",
+ "cats": [
+  "Bebé",
+  "Casa",
+  "Cocina",
+  "Mascotas"
+ ],
+ "items": [
+  {
+   "id": "cuna",
+   "cat": "Bebé",
+   "name": "Cuna de madera",
+   "price": 130,
+   "estado": "disponible",
+   "desc": "Color marrón, adaptable como colecho y a distintas alturas. Incluye colchón y protectores. Fácil de desmontar. Una esquina tiene un pequeño desperfecto que no afecta al uso (ver fotos).",
+   "dims": [
+    [
+     "Medidas",
+     "H 110 · W 80 · L 135 cm"
+    ]
+   ],
+   "img": [
+    "img/image31.jpg",
+    "img/image33.jpg",
+    "img/image29.jpg",
+    "img/image30.jpg",
+    "img/image32.jpg"
+   ],
+   "priceNote": "",
+   "was": "",
+   "cond": "Muy buen estado"
+  },
+  {
+   "id": "rascador-g",
+   "cat": "Mascotas",
+   "name": "Rascador grande de 3 niveles",
+   "price": 140,
+   "was": "Comprado por $220 en American Pets",
+   "estado": "disponible",
+   "desc": "Usado por un gato durante 1 año. Muy buen estado.",
+   "dims": [
+    [
+     "Medidas",
+     "H 120 · W 53 · L 52 cm"
+    ]
+   ],
+   "img": [
+    "img/image25.jpg"
+   ],
+   "priceNote": "",
+   "cond": "Muy buen estado"
+  },
+  {
+   "id": "corral",
+   "cat": "Bebé",
+   "name": "Corral / parque de juegos para bebé",
+   "price": 100,
+   "estado": "disponible",
+   "desc": "En muy buen estado. Corral grande de tela gris con malla transpirable en los cuatro lados y puerta con cremallera. Apto de 0 a 3 años. Se desmonta y se guarda en su bolsa de transporte con asas (incluida).",
+   "dims": [
+    [
+     "Medidas",
+     "150 × 180 cm"
+    ]
+   ],
+   "img": [
+    "img/image43.jpg",
+    "img/image44.jpg",
+    "img/image45.jpg"
+   ],
+   "priceNote": "",
+   "was": "",
+   "cond": "Muy buen estado"
+  },
+  {
+   "id": "parasol",
+   "cat": "Bebé",
+   "name": "Refugio de playa/camping instantáneo Quechua 2 Seconds 1P",
+   "price": 15,
+   "estado": "disponible",
+   "desc": "De Decathlon, en muy buen estado, prácticamente nuevo. Se abre solo en 2 segundos. Para 1 adulto o 2 niños. Protección solar UPF 50+, resiste lluvia ligera y viento de unos 30 km/h. Pesa 1,1 kg. Fotos de producto de Decathlon y foto real de la bolsa.",
+   "dims": [
+    [
+     "Montado",
+     "W 105 · L 145 · H 110 cm"
+    ],
+    [
+     "Plegado",
+     "Disco de Ø 56 cm con asa"
+    ]
+   ],
+   "img": [
+    "img/image46.jpg",
+    "img/image47.jpg",
+    "img/image48.jpg",
+    "img/image49.jpg"
+   ],
+   "priceNote": "",
+   "was": "",
+   "cond": "Como nuevo"
+  }
+ ]
+}
+</script>
+<script>
+{
+const PHONE = '50765803119';
+const DATA = JSON.parse(document.getElementById('data').textContent);
+let ITEMS = DATA.items;
+const catsFrom = d => { const base = Array.isArray(d.cats) && d.cats.length ? d.cats.map(String) : ['Casa','Cocina','Mascotas','Bebé']; d.items.forEach(i => { if (i.cat && !base.includes(i.cat)) base.push(i.cat); }); return base; };
+let CATS = catsFrom(DATA);
+const ESTADOS = [['disponible','Disponible'],['reservado','Reservado'],['vendido','Vendido'],['oculto','Amagat (no es mostra)']];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeSrc = s => (/^(img\/[\w.-]+|\/_blob\/[\w.-]+)$/.test(s) ? s : '');
+const wa = t => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t);
+const ICON = document.querySelector('#waMain svg').outerHTML;
+const $ = id => document.getElementById(id);
+let cat = 'Todo', hide = false, editing = false, dirty = false, saving = false, artifact = null, assets = null, askDel = null;
+try { hide = localStorage.getItem('hideSold') === '1'; } catch (e) {}
+
+function stats() {
+  const vis = ITEMS.filter(i => i.estado !== 'oculto');
+  const av = vis.filter(i => i.estado === 'disponible');
+  $('stats').innerHTML = `<div><b>${av.length}</b><span>disponibles</span></div>` +
+    (av.length ? `<div><b>$${Math.min(...av.map(i => +i.price || 0))}</b><span>desde</span></div>` : '') +
+    `<div><b>${vis.length - av.length}</b><span>vendidos o reservados</span></div>`;
+  const d = (DATA.updated || '').split('-').map(Number);
+  $('upd').textContent = 'Precios en dólares.' + (d.length === 3 ? ` Catálogo actualizado el ${d[2]} de ${MESES[d[1]-1]} de ${d[0]}.` : '');
+}
+
+const bar = $('bar');
+let curSec = '';
+const avail = c => ITEMS.filter(i => i.cat === c && i.estado !== 'oculto' && i.estado !== 'vendido').length;
+function drawChips() {
+  bar.querySelectorAll('.chip').forEach(b => b.remove()); curSec = '';
+  const sold = ITEMS.filter(i => i.estado === 'vendido').length;
+  const list = CATS.filter(c => editing || avail(c)).map(c => `<button type="button" class="chip" data-go="${esc(c)}">${ic(c)}<span>${esc(c)}</span>${editing ? '' : `<small>${avail(c)}</small>`}</button>`);
+  if (!editing && sold) list.push(`<button type="button" class="chip" data-go="Ya vendido">${ic('Ya vendido')}<span>Vendido</span><small>${sold}</small></button>`);
+  bar.insertAdjacentHTML('afterbegin', list.join(''));
+}
+function go(c) {
+  const s = [...$('list').querySelectorAll('[data-sec]')].find(x => x.dataset.sec === c); if (!s) return;
+  s.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+}
+function spy() {
+  const secs = [...$('list').querySelectorAll('[data-sec]')]; if (!secs.length) return;
+  const y = bar.getBoundingClientRect().bottom + 30;
+  let cur = '';
+  for (const s of secs) if (s.getBoundingClientRect().top <= y) cur = s.dataset.sec;
+  const chips = [...bar.querySelectorAll('[data-go]')];
+  chips.forEach(b => b.setAttribute('aria-current', b.dataset.go === cur));
+  if (cur !== curSec) { curSec = cur; const b = chips.find(x => x.dataset.go === cur); if (b) bar.scrollTo({left: Math.max(0, b.offsetLeft - 20), behavior: 'smooth'}); }
+}
+
+function gallery(i, thumbs = false) {
+  const srcs = i.img.map(safeSrc).filter(Boolean);
+  const st = i.estado === 'vendido' ? '<span class="st v">Vendido</span>' : i.estado === 'reservado' ? '<span class="st r">Reservado</span>' : i.estado === 'oculto' ? '<span class="st v" style="background:#555">Amagat</span>' : '';
+  const imgs = srcs.length ? srcs.map((s, k) => `<img src="${esc(s)}" loading="lazy" alt="${esc(i.name)}, foto ${k+1}">`).join('') : '<div style="aspect-ratio:4/3;flex:0 0 100%"></div>';
+  const navs = srcs.length > 1 ? `<button type="button" class="nav p" aria-label="Foto anterior">‹</button><button type="button" class="nav n" aria-label="Foto siguiente">›</button><span class="count">${srcs.length} fotos</span>` : '';
+  const th = thumbs && srcs.length > 1 ? `<div class="gthumbs">${srcs.map((s, k) => `<button type="button" data-ti="${k}" aria-label="Ver foto ${k+1}" aria-current="${k===0}"><img src="${esc(s)}" alt=""></button>`).join('')}</div>` : '';
+  return `<div class="gal"><div class="strip">${imgs}</div>${navs}${st}</div>${th}`;
+}
+const SHARE = location.origin + location.pathname;
+const CONDS = ['Como nuevo','Muy buen estado','Buen estado','Con uso'];
+const wasNum = i => ((i.was || '').match(/\$\s?(\d+(?:[.,]\d+)?)/) || [])[1] || '';
+function tile(i) {
+  const s = safeSrc(i.img[0] || '');
+  const st = i.estado === 'vendido' ? '<span class="st v">Vendido</span>' : i.estado === 'reservado' ? '<span class="st r">Reservado</span>' : '';
+  const srcs = i.estado === 'vendido' ? [s].filter(Boolean) : i.img.map(safeSrc).filter(Boolean);
+  const many = srcs.length > 1;
+  return `<article class="tile ${i.estado==='vendido'?'v':''}" id="${esc(i.id)}" data-open="${esc(i.id)}" role="button" tabindex="0" aria-label="${esc(i.name)}, $${esc(i.price)}">
+    <div class="ph"><div class="tstrip">${srcs.map((x, k) => `<img src="${esc(x)}" loading="lazy" alt="${esc(i.name)}, foto ${k+1}">`).join('')}</div>${st}${many ? `<button type="button" class="nav p" aria-label="Foto anterior">‹</button><button type="button" class="nav n" aria-label="Foto siguiente">›</button><span class="dots live" aria-hidden="true">${'<i></i>'.repeat(Math.min(srcs.length, 6))}</span>` : ''}<span class="ptag">$${esc(i.price)}</span></div>
+    <div class="tb"><span class="tn">${esc(i.name)}</span><span class="meta">${i.cond?`<span class="cond">${esc(i.cond)}</span>`:''}${i.priceNote?`<span>${esc(i.priceNote)}</span>`:''}${wasNum(i)?`<span>Nuevo <s>$${esc(wasNum(i))}</s></span>`:''}</span></div></article>`;
+}
+function openDetail(id) {
+  const i = ITEMS.find(x => x.id === id && x.estado !== 'oculto'); if (!i) return;
+  $('dtBody').innerHTML = card(i);
+  try { dt.showModal(); } catch (err) { dt.setAttribute('open', ''); }
+  dt.scrollTop = 0;
+  const strip = $('dtBody').querySelector('.strip');
+  strip?.addEventListener('scroll', () => { const k = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth)); $('dtBody').querySelectorAll('[data-ti]').forEach(b => b.setAttribute('aria-current', +b.dataset.ti === k)); }, {passive: true});
+  try { history.replaceState(null, '', '#' + i.id); } catch (err) {}
+}
+function mosaic() {
+  const xs = ITEMS.filter(i => i.estado === 'disponible' && safeSrc(i.img[0] || '')).sort((a, b) => (+b.price || 0) - (+a.price || 0)).slice(0, 5);
+  $('mosaic').innerHTML = xs.map(i => `<button type="button" data-open="${esc(i.id)}" aria-label="${esc(i.name)}"><img src="${esc(safeSrc(i.img[0]))}" alt="${esc(i.name)}"><span class="ptag">$${esc(i.price)}</span></button>`).join('');
+}
+function card(i) {
+  const msg = i.estado === 'reservado'
+    ? `Hola Gerard, si se libera "${i.name}" me interesa.`
+    : `Hola Gerard, me interesa "${i.name}" ($${i.price}). ¿Sigue disponible?`;
+  const btn = i.estado === 'vendido' ? '' :
+    `<a class="btn${i.estado==='reservado'?' ghost':''}" href="${esc(wa(msg))}" target="_blank" rel="noopener">${i.estado==='reservado'?'Avísame si se libera':ICON+'Me interesa'}</a>`;
+  const share = i.estado === 'vendido' ? '' :
+    `<a class="btn ghost" href="${esc('https://wa.me/?text=' + encodeURIComponent(`${i.name} – $${i.price}\n${SHARE}#${i.id}`))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</a>`;
+  return `<article class="card ${i.estado==='vendido'?'v':''}">${gallery(i, true)}
+    <div class="body">
+      <h3>${esc(i.name)}</h3>
+      <div class="prow"><div class="price">$${esc(i.price)}${i.priceNote?` <small>${esc(i.priceNote)}</small>`:''}</div>${i.cond?`<span class="cond">${esc(i.cond)}</span>`:''}</div>
+      ${i.was?`<div class="was">${esc(i.was)}</div>`:''}
+      <p class="desc">${esc(i.desc)}</p>
+      ${i.dims.length?`<ul class="dims">${i.dims.map(d=>`<li><b>${esc(d[0])}:</b> ${esc(d[1])}</li>`).join('')}</ul>`:''}
+    </div>${btn || share ? `<div class="cta">${btn}${share}</div>` : ''}</article>`;
+}
+function editCard(i) {
+  const f = (k, label, v, extra = '') => `<label>${label}<input data-f="${k}" value="${esc(v)}" ${extra}></label>`;
+  const thumbs = i.img.map((s, k) => `<figure><img src="${esc(safeSrc(s))}" alt="Foto ${k+1}">${k?`<button type="button" class="mv" data-a="first" data-k="${k}" aria-label="Fer principal">★</button>`:''}<button type="button" data-a="rmimg" data-k="${k}" aria-label="Treure foto">×</button></figure>`).join('');
+  const del = askDel === i.id
+    ? `<div class="ask">Segur que vols eliminar aquest producte? <button type="button" class="yes" data-a="delyes">Eliminar</button><button type="button" data-a="delno">Cancel·lar</button></div>`
+    : `<button type="button" class="del" data-a="del">Eliminar producte</button>`;
+  return `<article class="card" id="${esc(i.id)}" data-id="${esc(i.id)}">${gallery(i)}
+    <div class="ed">
+      <div class="row2">
+        <label>Estat<select data-f="estado">${ESTADOS.map(([v,l]) => `<option value="${v}"${i.estado===v?' selected':''}>${l}</option>`).join('')}</select></label>
+        <label>Categoria<select data-f="cat">${CATS.map(c => `<option${i.cat===c?' selected':''}>${c}</option>`).join('')}</select></label>
+      </div>
+      <div class="mvit">${(() => { const same = ITEMS.filter(x => x.cat === i.cat), k = same.indexOf(i); return `<button type="button" data-a="itup"${k===0?' disabled':''}>▲ Moure amunt</button><button type="button" data-a="itdown"${k===same.length-1?' disabled':''}>▼ Moure avall</button>`; })()}</div>
+      ${f('name','Nom',i.name)}
+      <label>Conservació<select data-f="cond"><option value="">(sense indicar)</option>${CONDS.map(c => `<option${i.cond===c?' selected':''}>${c}</option>`).join('')}</select></label>
+      <div class="row2">${f('price','Preu ($)',i.price,'type="number" min="0" step="1" inputmode="numeric"')}${f('priceNote','Nota del preu',i.priceNote,'placeholder="cada uno, el pack…"')}</div>
+      ${f('was','Preu original (opcional)',i.was,'placeholder="Comprado por $…"')}
+      <label>Descripció<textarea data-f="desc">${esc(i.desc)}</textarea></label>
+      <label>Mides (una per línia, "Nom: valor")<textarea data-f="dims">${esc(i.dims.map(d => d[0] + ': ' + d[1]).join('\n'))}</textarea></label>
+      <div class="thumbs">${thumbs}</div>
+      <label class="addph">+ Afegir fotos<input type="file" accept="image/*" multiple data-a="addimg"></label>
+      <span class="msg" data-msg></span>
+      ${del}
+    </div></article>`;
+}
+const CAT_IC = {
+  'Casa': '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v4H2z"/><path d="M5 17v2M19 17v2"/>',
+  'Cocina': '<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 7c0-1.5 1.3-2.5 3-2.5s3 1 3 2.5"/>',
+  'Mascotas': '<path d="M5 9.5 4.5 3.5l4.5 3h6l4.5-3-.5 6c1 1.3 1.5 2.8 1.5 4.2 0 4.2-3.7 7.3-8.5 7.3s-8.5-3.1-8.5-7.3c0-1.4.5-2.9 1.5-4.2z"/><circle cx="9" cy="13" r=".8" fill="currentColor"/><circle cx="15" cy="13" r=".8" fill="currentColor"/><path d="M11 15.8h2l-1 1.1zM12 16.9v.8M10.6 18.4c.5.4 1 .4 1.4-.7.4 1.1.9 1.1 1.4.7M2.5 15l4 .6M2.5 17.6l4-.4M21.5 15l-4 .6M21.5 17.6l-4-.4"/>',
+  'Bebé': '<path d="M10 2.5h4v3h-4z"/><path d="M9 5.5h6l1 3v10a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3v-10z"/><path d="M8 12.5h3M8 16.5h3"/>',
+  'Ya vendido': '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="m8 11 2.5 2.5L15 9"/>'
+};
+const ic = (c, cls = '') => CAT_IC[c] ? `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" aria-hidden="true">${CAT_IC[c]}</svg>` : '';
+const order = {disponible:0, reservado:1, vendido:2, oculto:3};
+function render() {
+  const cats = CATS;
+  const html = cats.map(c => {
+    let xs = ITEMS.filter(i => i.cat === c && (editing || (i.estado !== 'oculto' && i.estado !== 'vendido')));
+    if (!editing) xs = xs.sort((a,b) => order[a.estado]-order[b.estado]);
+    const add = editing ? `<button type="button" class="newbtn" data-a="new" data-c="${c}">+ Afegir producte a ${c}</button>` : '';
+    return xs.length || editing ? `<section class="cat" data-sec="${esc(c)}">${editing?'':ic(c,'wm')}<h2 class="sec">${ic(c)}<span>${esc(c)}</span>${editing?`<i class="mvcat"><button type="button" data-a="catup" data-c="${esc(c)}" aria-label="Pujar la secció"${CATS.indexOf(c)===0?' disabled':''}>▲</button><button type="button" data-a="catdown" data-c="${esc(c)}" aria-label="Baixar la secció"${CATS.indexOf(c)===CATS.length-1?' disabled':''}>▼</button></i>`:`<small>${xs.length}</small>`}</h2><div class="grid${editing?'':' tiles'}">${xs.map(editing ? editCard : tile).join('')}${add}</div></section>` : '';
+  }).join('') + (() => {
+    if (editing) return '';
+    const sold = ITEMS.filter(i => i.estado === 'vendido' && cats.includes(i.cat));
+    return sold.length ? `<section class="cat" data-sec="Ya vendido">${ic('Ya vendido','wm')}<h2 class="sec">${ic('Ya vendido')}<span>Ya vendido</span><small>${sold.length}</small><button type="button" class="soldtg" data-tg aria-expanded="${!hide}">${hide ? 'Mostrar' : 'Ocultar'}</button></h2>${hide ? '' : `<div class="grid tiles sold">${sold.map(tile).join('')}</div>`}</section>` : '';
+  })();
+  $('list').innerHTML = html || '<p class="empty">No hay artículos en esta categoría.</p>';
+  mosaic();
+  drawChips();
+  spy();
+  stats();
+}
+bar.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (b) { go(b.dataset.go); return; }
+  if (e.target.closest('#edBtn')) startEdit();
+});
+let spyT = 0;
+addEventListener('scroll', () => { if (!spyT) spyT = requestAnimationFrame(() => { spyT = 0; spy(); }); }, {passive: true});
+
+// ---------- Mode d'edició (només per al propietari) ----------
+const item = el => ITEMS.find(i => i.id === el.closest('[data-id]')?.dataset.id);
+function setDirty() { dirty = true; $('sbMsg').textContent = 'Tens canvis sense guardar.'; }
+function startEdit() {
+  if (dt.open) dt.close();
+  editing = true; dirty = false; document.body.classList.add('editing');
+  document.body.insertAdjacentHTML('beforeend', `<div class="savebar" id="sb"><span id="sbMsg">Mode edició: els canvis no es veuen fins que guardis.</span><button type="button" class="ok" id="sbSave">Guardar i publicar</button><button type="button" class="no" id="sbCancel">Sortir sense guardar</button></div>`);
+  $('edBtn').hidden = true; render();
+}
+function stopEdit() {
+  const D0 = JSON.parse(document.getElementById('data').textContent);
+  ITEMS = D0.items; CATS = catsFrom(D0);
+  editing = false; askDel = null; document.body.classList.remove('editing'); $('sb')?.remove(); $('edBtn').hidden = false; render();
+}
+$('list').addEventListener('input', e => {
+  const k = e.target.dataset.f; if (!editing || !k) return;
+  const i = item(e.target); if (!i) return;
+  const v = e.target.value;
+  if (k === 'price') i.price = v === '' ? 0 : Math.max(0, Math.round(+v || 0));
+  else if (k === 'dims') i.dims = v.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const p = l.indexOf(':'); return p > 0 ? [l.slice(0,p).trim(), l.slice(p+1).trim()] : ['Medidas', l]; });
+  else i[k] = v;
+  setDirty();
+  if (k === 'estado' || k === 'cat') render();
+});
+async function shrink(file) {
+  const bmp = await createImageBitmap(file, {imageOrientation: 'from-image'});
+  const sc = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.8));
+}
+$('list').addEventListener('change', async e => {
+  if (e.target.dataset.a !== 'addimg') return;
+  const i = item(e.target); const msg = e.target.closest('.ed').querySelector('[data-msg]');
+  const files = [...e.target.files]; if (!i || !files.length || !assets) return;
+  try {
+    for (let n = 0; n < files.length; n++) {
+      msg.textContent = `Pujant foto ${n+1} de ${files.length}…`;
+      let blob = files[n];
+      try { blob = await shrink(files[n]) || files[n]; } catch (err) {}
+      const a = await assets.upload(blob);
+      i.img.push('/_blob/' + a.id);
+    }
+    setDirty(); render();
+  } catch (err) { msg.textContent = 'No s\'ha pogut pujar la foto: ' + (err?.message || err); }
+});
+$('list').addEventListener('scroll', e => {
+  const s = e.target; if (!s.classList?.contains('tstrip')) return;
+  const n = s.children.length, k = Math.round(s.scrollLeft / Math.max(1, s.clientWidth));
+  const dots = s.parentElement.querySelectorAll('.dots i'), d = dots.length < n ? Math.round(k * (dots.length - 1) / Math.max(1, n - 1)) : k;
+  dots.forEach((x, j) => x.classList.toggle('on', j === d));
+}, true);
+$('list').addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.tile[data-open]') && !editing) { e.preventDefault(); openDetail(e.target.dataset.open); }
+});
+$('list').addEventListener('click', e => {
+  const nb = e.target.closest('.nav');
+  if (nb) { const s = nb.parentElement.querySelector('.strip, .tstrip'); s.scrollBy({left: (nb.classList.contains('n') ? 1 : -1) * s.clientWidth}); return; }
+  const a = e.target.closest('[data-a]')?.dataset.a;
+  if (editing && a && a !== 'addimg') {
+    if (a === 'new') {
+      const id = 'p' + Date.now().toString(36);
+      ITEMS.push({id, cat: e.target.closest('[data-c]').dataset.c, name: 'Producto nuevo', price: 0, priceNote: '', was: '', estado: 'disponible', desc: '', dims: [], img: []});
+      setDirty(); render(); $(id)?.scrollIntoView({block: 'center'}); $(id)?.querySelector('[data-f=name]')?.select(); return;
+    }
+    if (a === 'catup' || a === 'catdown') {
+      const c = e.target.closest('[data-c]').dataset.c, k = CATS.indexOf(c), j = k + (a === 'catup' ? -1 : 1);
+      if (k < 0 || j < 0 || j >= CATS.length) return;
+      [CATS[k], CATS[j]] = [CATS[j], CATS[k]];
+      setDirty(); render();
+      [...$('list').querySelectorAll(`[data-a="${a}"]`)].find(b => b.dataset.c === c && !b.disabled)?.focus();
+      return;
+    }
+    const i = item(e.target); if (!i) return;
+    const k = +e.target.dataset.k;
+    if (a === 'itup' || a === 'itdown') {
+      const same = ITEMS.filter(x => x.cat === i.cat), p = same.indexOf(i), q = p + (a === 'itup' ? -1 : 1);
+      if (q < 0 || q >= same.length) return;
+      const ia = ITEMS.indexOf(i), ib = ITEMS.indexOf(same[q]);
+      [ITEMS[ia], ITEMS[ib]] = [ITEMS[ib], ITEMS[ia]];
+      setDirty(); render();
+      $(i.id)?.scrollIntoView({block: 'center'});
+      return;
+    }
+    if (a === 'rmimg') i.img.splice(k, 1);
+    if (a === 'first') i.img.unshift(...i.img.splice(k, 1));
+    if (a === 'del') { askDel = i.id; render(); return; }
+    if (a === 'delno') { askDel = null; render(); return; }
+    if (a === 'delyes') { ITEMS = ITEMS.filter(x => x !== i); askDel = null; }
+    setDirty(); render(); return;
+  }
+  if (e.target.closest('[data-tg]')) { hide = !hide; try { localStorage.setItem('hideSold', hide ? '1' : '0'); } catch (err) {} render(); return; }
+  const op = e.target.closest('[data-open]');
+  if (op && !editing) { openDetail(op.dataset.open); return; }
+  const im = e.target.closest('.strip img');
+  if (im) { lbImg.src = im.src; lbImg.alt = im.alt; try { lb.showModal(); } catch (err) { lb.setAttribute('open', ''); } }
+});
+document.addEventListener('click', async e => {
+  if (e.target.id === 'sbCancel') { stopEdit(); return; }
+  if (e.target.id !== 'sbSave' || saving) return;
+  if (!dirty) { stopEdit(); return; }
+  saving = true; e.target.disabled = true; $('sbMsg').textContent = 'Guardant…';
+  try {
+    const src = await (await fetch('index.html', {cache: 'no-store'})).text();
+    const t = new Date(), pad = n => String(n).padStart(2, '0');
+    const out = {updated: `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`, cats: CATS, items: ITEMS};
+    const json = JSON.stringify(out, null, 1).replace(/</g, '\\u003c');
+    const re = /(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/;
+    if (!re.test(src)) throw new Error('No trobo les dades a la pàgina.');
+    await artifact.publish(src.replace(re, (m, a, b) => a + '\n' + json + '\n' + b));
+    $('sbMsg').textContent = 'Guardat! La pàgina es recarrega…';
+  } catch (err) {
+    $('sbMsg').textContent = 'No s\'ha pogut guardar: ' + (err?.code || err?.message || err);
+    saving = false; e.target.disabled = false;
+  }
+});
+addEventListener('beforeunload', e => { if (editing && dirty && !saving) e.preventDefault(); });
+
+(async () => {
+  try {
+    if (!window.claude?.use) return;
+    const [a, s] = await Promise.all([claude.use('artifact'), claude.use('assets')]);
+    if (!a || !s) return;
+    artifact = a; assets = s;
+    bar.insertAdjacentHTML('beforeend', '<button type="button" class="edbtn" id="edBtn">Editar catàleg</button>');
+  } catch (err) {}
+})();
+
+const lb = $('lb'), lbImg = $('lbImg'), dt = $('dt');
+$('fab').innerHTML = ICON;
+$('mosaic').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openDetail(b.dataset.open); });
+const closeDt = () => { dt.close(); };
+dt.addEventListener('close', () => { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} });
+$('dtClose').addEventListener('click', closeDt);
+dt.addEventListener('click', e => {
+  if (e.target === dt) { closeDt(); return; }
+  const tb = e.target.closest('[data-ti]');
+  if (tb) { const s = dt.querySelector('.strip'); s.scrollTo({left: +tb.dataset.ti * s.clientWidth}); return; }
+  const nb = e.target.closest('.nav');
+  if (nb) { const s = nb.parentElement.querySelector('.strip'); s.scrollBy({left: (nb.classList.contains('n') ? 1 : -1) * s.clientWidth}); return; }
+  const im = e.target.closest('.strip img');
+  if (im) { lbImg.src = im.src; lbImg.alt = im.alt; try { lb.showModal(); } catch (err) { lb.setAttribute('open', ''); } }
+});
+$('lbClose').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+document.addEventListener('keydown', e => {
+  if (lb.open || !['ArrowLeft','ArrowRight'].includes(e.key) || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+  const s = (dt.open ? dt : document.activeElement?.closest?.('.card'))?.querySelector('.strip'); if (!s) return;
+  s.scrollBy({left: (e.key === 'ArrowRight' ? 1 : -1) * s.clientWidth});
+});
+addEventListener('claude:export', e => e.detail.setRows('#list', ITEMS.filter(i => i.estado !== 'oculto').map(i => ({'Artículo': i.name, 'Categoría': i.cat, 'Precio': '$' + i.price + (i.priceNote ? ' ' + i.priceNote : ''), 'Estado': i.estado, 'Descripción': i.desc, 'Medidas': i.dims.map(d => d[0] + ': ' + d[1]).join('; ')}))));
+render();
+if (location.hash) openDetail(decodeURIComponent(location.hash.slice(1)));
+}
+</script>
+</body>
+</html>
