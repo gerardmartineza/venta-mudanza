@@ -142,6 +142,7 @@ main{padding:28px 0 48px}
 .strip img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:contain;scroll-snap-align:start;cursor:zoom-in;display:block}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#161616;font-size:22px;cursor:pointer;display:grid;place-items:center}
 .nav.p{left:8px}.nav.n{right:8px}
+.gal .dots{left:50%;bottom:12px;transform:translateX(-50%);gap:6px}.gal .dots i{width:8px;height:8px;border-radius:4px;transition:width .2s}.gal .dots i.on{width:18px}.gal .dots.live i:first-child:not(.on){width:8px}
 .count{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:2px 8px;border-radius:999px}
 .st{position:absolute;left:10px;top:10px;font-weight:700;font-size:14px;padding:3px 10px;border-radius:3px}
 .st.r{background:var(--acc);color:#161616}.st.v{background:var(--sold);color:#fff}
@@ -584,7 +585,7 @@ function gallery(i, thumbs = false) {
   const srcs = i.img.map(safeSrc).filter(Boolean);
   const st = i.estado === 'vendido' ? '<span class="st v">Vendido</span>' : i.estado === 'reservado' ? '<span class="st r">Reservado</span>' : i.estado === 'oculto' ? '<span class="st v" style="background:#555">Amagat</span>' : '';
   const imgs = srcs.length ? srcs.map((s, k) => `<img src="${esc(s)}" loading="lazy" alt="${esc(i.name)}, foto ${k+1}">`).join('') : '<div style="aspect-ratio:4/3;flex:0 0 100%"></div>';
-  const navs = srcs.length > 1 ? `<button type="button" class="nav p" aria-label="Foto anterior">‹</button><button type="button" class="nav n" aria-label="Foto siguiente">›</button><span class="count">${srcs.length} fotos</span>` : '';
+  const navs = srcs.length > 1 ? `<button type="button" class="nav p" aria-label="Foto anterior">‹</button><button type="button" class="nav n" aria-label="Foto siguiente">›</button><span class="dots live" aria-hidden="true"><i class="on"></i>${'<i></i>'.repeat(srcs.length - 1)}</span>` : '';
   const th = thumbs && srcs.length > 1 ? `<div class="gthumbs">${srcs.map((s, k) => `<button type="button" data-ti="${k}" aria-label="Ver foto ${k+1}" aria-current="${k===0}"><img src="${esc(s)}" alt=""></button>`).join('')}</div>` : '';
   return `<div class="gal"><div class="strip">${imgs}</div>${navs}${st}</div>${th}`;
 }
@@ -606,7 +607,7 @@ function openDetail(id) {
   try { dt.showModal(); } catch (err) { dt.setAttribute('open', ''); }
   dt.scrollTop = 0;
   const strip = $('dtBody').querySelector('.strip');
-  strip?.addEventListener('scroll', () => { const k = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth)); $('dtBody').querySelectorAll('[data-ti]').forEach(b => b.setAttribute('aria-current', +b.dataset.ti === k)); }, {passive: true});
+  strip?.addEventListener('scroll', () => { const k = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth)); $('dtBody').querySelectorAll('[data-ti]').forEach(b => b.setAttribute('aria-current', +b.dataset.ti === k)); $('dtBody').querySelectorAll('.gal .dots i').forEach((x, j) => x.classList.toggle('on', j === k)); }, {passive: true});
   try { history.replaceState(null, '', '#' + i.id); } catch (err) {}
 }
 function mosaic() {
@@ -739,7 +740,7 @@ $('list').addEventListener('change', async e => {
   } catch (err) { msg.textContent = 'No s\'ha pogut pujar la foto: ' + (err?.message || err); }
 });
 $('list').addEventListener('scroll', e => {
-  const s = e.target; if (!s.classList?.contains('tstrip')) return;
+  const s = e.target; if (!s.classList?.contains('tstrip') && !s.classList?.contains('strip')) return;
   const n = s.children.length, k = Math.round(s.scrollLeft / Math.max(1, s.clientWidth));
   const dots = s.parentElement.querySelectorAll('.dots i'), d = dots.length < n ? Math.round(k * (dots.length - 1) / Math.max(1, n - 1)) : k;
   dots.forEach((x, j) => x.classList.toggle('on', j === d));
