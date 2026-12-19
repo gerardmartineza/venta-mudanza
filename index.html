@@ -175,6 +175,8 @@ dialog img{max-width:96vw;max-height:88vh;display:block;border-radius:4px}
 .ed label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
 .ed input,.ed textarea,.ed select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
 .ed textarea{min-height:84px;resize:vertical}
+.ed label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-weight:600}
+.ed label.chk input{width:auto;accent-color:#e0a400;transform:scale(1.25)}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .thumbs{display:flex;gap:10px;flex-wrap:wrap;padding-top:8px}
 .thumbs figure{margin:0;position:relative;width:84px}
@@ -283,7 +285,6 @@ body.editing main{padding-bottom:110px}
     "img/image96.jpg",
     "img/image97.jpg",
     "img/image98.jpg",
-    "img/image91.jpg",
     "img/image92.jpg"
    ],
    "cond": "Muy buen estado"
@@ -604,7 +605,8 @@ function openDetail(id) {
   try { history.replaceState(null, '', '#' + i.id); } catch (err) {}
 }
 function mosaic() {
-  const xs = ITEMS.filter(i => i.estado === 'disponible' && safeSrc(i.img[0] || '')).sort((a, b) => (+b.price || 0) - (+a.price || 0)).slice(0, 5);
+  const ok = ITEMS.filter(i => i.estado === 'disponible' && safeSrc(i.img[0] || ''));
+  const xs = ok.filter(i => i.top).concat(ok.filter(i => !i.top).sort((a, b) => (+b.price || 0) - (+a.price || 0))).slice(0, 5);
   $('mosaic').innerHTML = xs.map(i => `<button type="button" data-open="${esc(i.id)}" aria-label="${esc(i.name)}"><img src="${esc(safeSrc(i.img[0]))}" alt="${esc(i.name)}"><span class="ptag">$${esc(i.price)}</span></button>`).join('');
 }
 function card(i) {
@@ -638,6 +640,7 @@ function editCard(i) {
       </div>
       <div class="mvit">${(() => { const same = ITEMS.filter(x => x.cat === i.cat), k = same.indexOf(i); return `<button type="button" data-a="itup"${k===0?' disabled':''}>▲ Moure amunt</button><button type="button" data-a="itdown"${k===same.length-1?' disabled':''}>▼ Moure avall</button>`; })()}</div>
       ${f('name','Nom',i.name)}
+      <label class="chk"><input type="checkbox" data-f="top"${i.top?' checked':''}> ★ Destacat a la portada</label>
       <label>Conservació<select data-f="cond"><option value="">(sense indicar)</option>${CONDS.map(c => `<option${i.cond===c?' selected':''}>${c}</option>`).join('')}</select></label>
       <div class="row2">${f('price','Preu ($)',i.price,'type="number" min="0" step="1" inputmode="numeric"')}${f('priceNote','Nota del preu',i.priceNote,'placeholder="cada uno, el pack…"')}</div>
       ${f('was','Preu original (opcional)',i.was,'placeholder="Comprado por $…"')}
@@ -701,6 +704,7 @@ $('list').addEventListener('input', e => {
   const k = e.target.dataset.f; if (!editing || !k) return;
   const i = item(e.target); if (!i) return;
   const v = e.target.value;
+  if (k === 'top') { if (e.target.checked) i.top = true; else delete i.top; setDirty(); mosaic(); return; }
   if (k === 'price') i.price = v === '' ? 0 : Math.max(0, Math.round(+v || 0));
   else if (k === 'dims') i.dims = v.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const p = l.indexOf(':'); return p > 0 ? [l.slice(0,p).trim(), l.slice(p+1).trim()] : ['Medidas', l]; });
   else i[k] = v;
