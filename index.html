@@ -94,11 +94,24 @@ header .hero p,header .stats span{color:var(--ink)}
 .dots i.on{width:14px;opacity:1}.dots.live i:first-child:not(.on){width:6px;opacity:.8}
 @media(hover:none){.tile .nav{display:none}}
 #dt{width:min(760px,100vw);max-width:100vw;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:10px;overflow:auto}
-#dt .card{border:0;border-radius:0}
+#dt .card{border:0;border-radius:0;overflow:clip}
+.cta .btn{flex:1 1 auto;justify-content:center;padding:10px 12px}
+.cta .share{flex:0 0 auto}
+@media(max-width:560px){.cta .share .lbl{display:none}}
 #dt .x{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#161616;font-size:24px;cursor:pointer}
 #dt .strip img{aspect-ratio:4/3}
 .fab{position:fixed;right:16px;bottom:16px;z-index:15;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .fab svg{width:32px;height:32px;fill:currentColor}
+.listbar{position:fixed;left:16px;right:92px;bottom:16px;max-width:560px;z-index:15;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 8px 8px 16px;border-radius:12px;background:#2b2118;color:#fbf7ef;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:15px}
+.listbar[hidden],.lsum[hidden]{display:none}
+.listbar span{flex:1;min-width:0;line-height:1.25}
+.listbar span{white-space:nowrap}
+.listbar button{background:none;border:0;color:#d9c9b0;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 2px}
+.listbar a{display:inline-flex;align-items:center;gap:6px}.listbar a svg{width:18px;height:18px;fill:currentColor}
+.listbar a,.lsum a{background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:10px 14px;border-radius:8px;white-space:nowrap}
+.lsum{flex-basis:100%;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 12px;border-radius:8px;background:var(--band);font-size:14px}
+.lsum a{padding:8px 12px;font-size:14px}
+.btn[data-list][aria-pressed=true]{border-color:var(--wa);color:var(--wa)}
 body.editing .fab{display:none}
 footer{padding-bottom:90px!important}
 @media(min-width:760px){.grid.tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}}
@@ -235,6 +248,7 @@ body.editing main{padding-bottom:110px}
   </div>
 </footer>
 <dialog id="dt" aria-label="Detalle del artículo"><button type="button" class="x" id="dtClose" aria-label="Cerrar">×</button><div id="dtBody"></div></dialog>
+<div class="listbar" id="listBar" hidden></div>
 <a class="fab" id="fab" href="https://wa.me/50765803119" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"></a>
 <dialog id="lb"><button type="button" id="lbClose" aria-label="Cerrar">×</button><img id="lbImg" alt=""></dialog>
 
@@ -484,7 +498,7 @@ body.editing main{padding-bottom:110px}
    "id": "parasol",
    "cat": "Bebé",
    "name": "Refugio de playa instantáneo Quechua 2 Seconds",
-   "price": 15,
+   "price": 20,
    "estado": "disponible",
    "desc": "Refugio de playa de Decathlon que se abre solo en 2 segundos. Para 1 adulto o 2 niños, ideal para que los peques tengan sombra en la playa. Protección solar UPF 50+, resiste lluvia ligera y viento de unos 30 km/h. Pesa 1,1 kg. Fotos de producto de Decathlon y foto real de la bolsa.",
    "dims": [
@@ -504,7 +518,7 @@ body.editing main{padding-bottom:110px}
     "img/image49.jpg"
    ],
    "priceNote": "",
-   "was": "",
+   "was": "Nuevo cuesta $32",
    "cond": "Como nuevo"
   },
   {
@@ -623,7 +637,7 @@ function card(i) {
   const btn = i.estado === 'vendido' ? '' :
     `<a class="btn${i.estado==='reservado'?' ghost':''}" href="${esc(wa(msg))}" target="_blank" rel="noopener">${i.estado==='reservado'?'Avísame si se libera':ICON+'Me interesa'}</a>`;
   const share = i.estado === 'vendido' ? '' :
-    `<a class="btn ghost" href="${esc('https://wa.me/?text=' + encodeURIComponent(`${i.name} – $${i.price}\n${SHARE}#${i.id}`))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartir</a>`;
+    `<a class="btn ghost share" aria-label="Compartir" href="${esc('https://wa.me/?text=' + encodeURIComponent(`${i.name} – $${i.price}\n${SHARE}#${i.id}`))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">Compartir</span></a>`;
   return `<article class="card ${i.estado==='vendido'?'v':''}">${gallery(i, true)}
     <div class="body">
       <h3>${esc(i.name)}</h3>
@@ -631,7 +645,28 @@ function card(i) {
       ${i.was?`<div class="was">${esc(i.was)}</div>`:''}
       <p class="desc">${esc(i.desc)}</p>
       ${i.dims.length?`<ul class="dims">${i.dims.map(d=>`<li><b>${esc(d[0])}:</b> ${esc(d[1])}</li>`).join('')}</ul>`:''}
-    </div>${btn || share ? `<div class="cta">${btn}${share}</div>` : ''}</article>`;
+    </div>${btn || share ? `<div class="cta">${lsum()}${btn}${addBtn(i)}${share}</div>` : ''}</article>`;
+}
+let LIST = [];
+try { LIST = JSON.parse(localStorage.getItem('lista') || '[]'); if (!Array.isArray(LIST)) LIST = []; } catch (err) { LIST = []; }
+const saveList = () => { try { localStorage.setItem('lista', JSON.stringify(LIST)); } catch (err) {} };
+const listItems = () => LIST.map(id => ITEMS.find(x => x.id === id && x.estado === 'disponible')).filter(Boolean);
+const listTot = xs => xs.reduce((s, i) => s + (+i.price || 0), 0);
+const listMsg = xs => `Hola Gerard, me interesan estos artículos:\n${xs.map(i => `• ${i.name} ($${i.price}${i.priceNote ? ' ' + i.priceNote : ''})`).join('\n')}\nTotal: $${listTot(xs)}. ¿Siguen disponibles?`;
+function addBtn(i) {
+  if (i.estado !== 'disponible') return '';
+  const on = LIST.includes(i.id);
+  return `<button type="button" class="btn ghost" data-list="${esc(i.id)}" aria-pressed="${on}">${on ? '✓ En mi lista' : '+ A mi lista'}</button>`;
+}
+function lsum() {
+  const xs = listItems();
+  return xs.length ? `<div class="lsum"><span>Mi lista: <b>${xs.length} ${xs.length === 1 ? 'artículo' : 'artículos'}</b> · $${listTot(xs)}</span><a href="${esc(wa(listMsg(xs)))}" target="_blank" rel="noopener">Enviar lista</a></div>` : '<div class="lsum" hidden></div>';
+}
+function drawList() {
+  const xs = listItems(), bar = $('listBar');
+  bar.hidden = !xs.length || editing;
+  bar.innerHTML = xs.length ? `<span><b>Mi lista (${xs.length})</b><br>$${listTot(xs)} · <button type="button" data-clr>Vaciar</button></span><a href="${esc(wa(listMsg(xs)))}" target="_blank" rel="noopener">${ICON}Enviar lista</a>` : '';
+  const ls = dt.querySelector('.lsum'); if (ls) ls.outerHTML = lsum();
 }
 function editCard(i) {
   const f = (k, label, v, extra = '') => `<label>${label}<input data-f="${k}" value="${esc(v)}" ${extra}></label>`;
@@ -685,6 +720,7 @@ function render() {
   drawChips();
   spy();
   stats();
+  drawList();
 }
 bar.addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (b) { go(b.dataset.go); return; }
@@ -830,6 +866,8 @@ dt.addEventListener('close', () => { try { history.replaceState(null, '', locati
 $('dtClose').addEventListener('click', closeDt);
 dt.addEventListener('click', e => {
   if (e.target === dt) { closeDt(); return; }
+  const lt = e.target.closest('[data-list]');
+  if (lt) { const id = lt.dataset.list, k = LIST.indexOf(id); if (k < 0) LIST.push(id); else LIST.splice(k, 1); saveList(); const on = k < 0; lt.setAttribute('aria-pressed', on); lt.textContent = on ? '✓ En mi lista' : '+ A mi lista'; drawList(); return; }
   const tb = e.target.closest('[data-ti]');
   if (tb) { const s = dt.querySelector('.strip'); s.scrollTo({left: +tb.dataset.ti * s.clientWidth}); return; }
   const nb = e.target.closest('.nav');
@@ -838,6 +876,7 @@ dt.addEventListener('click', e => {
   if (im) { lbImg.src = im.src; lbImg.alt = im.alt; try { lb.showModal(); } catch (err) { lb.setAttribute('open', ''); } }
 });
 $('lbClose').addEventListener('click', () => lb.close());
+$('listBar').addEventListener('click', e => { if (e.target.closest('[data-clr]')) { LIST = []; saveList(); drawList(); } });
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 document.addEventListener('keydown', e => {
   if (lb.open || !['ArrowLeft','ArrowRight'].includes(e.key) || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
